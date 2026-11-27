@@ -1,43 +1,67 @@
 /**
- * Contact Service Abstraction
- * 
- * Provides an extensible interface for sending contact form messages.
- * Currently defaults to a simulated mock service with network delay.
- * Can be connected to EmailJS, Resend, or a custom Spring Boot backend endpoint.
+ * Contact Service (EmailJS Integration)
+ *
+ * Sends contact form submissions directly via the EmailJS REST API
+ * using the configured Service ID, Template ID, and Public Key.
  */
 
+const EMAILJS_CONFIG = {
+  serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_s41ovdd",
+  templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_atq8uvv",
+  publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "ohuFu-9lraNz7UVka",
+  endpoint: "https://api.emailjs.com/api/v1.0/email/send",
+};
+
 export const contactService = {
-  isConfigured: false, // Set to true when an email provider or backend API is plugged in
+  isConfigured: true,
 
   /**
-   * Submit contact form message
+   * Submit contact form message via EmailJS
    * @param {Object} data - { name, email, subject, message }
    * @returns {Promise<{ success: boolean, message: string }>}
    */
   async sendMessage(data) {
-    // Artificial delay to reflect network round-trip and test loading state
-    await new Promise((resolve) => setTimeout(resolve, 1200));
+    try {
+      const payload = {
+        service_id: EMAILJS_CONFIG.serviceId,
+        template_id: EMAILJS_CONFIG.templateId,
+        user_id: EMAILJS_CONFIG.publicKey,
+        template_params: {
+          name: data.name,
+          email: data.email,
+          subject: data.subject,
+          message: data.message,
+          reply_to: data.email,
+        },
+      };
 
-    // If an external backend or EmailJS is configured:
-    if (this.isConfigured) {
-      try {
-        return { success: true, message: "Message sent successfully!" };
-      } catch (err) {
-        return {
-          success: false,
-          message: err.message || "Failed to deliver message. Please try again or email directly.",
-        };
+      const response = await fetch(EMAILJS_CONFIG.endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text().catch(() => "");
+        throw new Error(
+          errorText || `Email service returned status ${response.status}`
+        );
       }
+
+      return {
+        success: true,
+        message:
+          "Thank you! Your message has been sent successfully. I will get back to you soon.",
+      };
+    } catch (err) {
+      return {
+        success: false,
+        message:
+          err.message ||
+          "Failed to deliver message. Please try again or email directly at sudipbhuniya542@gmail.com.",
+      };
     }
-
-    // Unconfigured state: transparently inform the user while confirming client validation passed
-    console.info("[ContactService] Form submission received in client mock mode:", data);
-
-    return {
-      success: true,
-      simulated: true,
-      message:
-        "Thank you! Your message was validated successfully. (Note: Email service is currently running in local demo mode. For urgent inquiries, please email directly at sudipbhuniya542@gmail.com).",
-    };
   },
 };

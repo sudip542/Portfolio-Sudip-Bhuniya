@@ -20,8 +20,8 @@ export const socialLinks = [
   {
     id: "leetcode",
     name: "LeetCode",
-    username: "sudip542",
-    url: "https://leetcode.com/u/sudip542",
+    username: "sudip-bhuniya",
+    url: "https://leetcode.com/u/sudip-bhuniya/",
     description: "Algorithmic problem-solving, data structures, and competitive programming.",
     icon: "Code2",
     isConfigured: true,
@@ -38,10 +38,10 @@ export const socialLinks = [
   {
     id: "instagram",
     name: "Instagram",
-    username: "@sudipbhuniya",
-    url: "#",
+    username: "@sudipbhuniya2.1",
+    url: "https://www.instagram.com/sudipbhuniya2.1/",
     description: "Personal updates and tech journey snapshots.",
     icon: "Instagram",
-    isConfigured: false,
+    isConfigured: true,
   },
 ];

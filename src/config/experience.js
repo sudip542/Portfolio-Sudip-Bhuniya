@@ -2,7 +2,7 @@ export const experienceData = [
   {
     id: "keross-se-l1",
     company: "Keross Research and Development Center",
-    companyUrl: "https://www.keross.com/app-store",
+    companyUrl: "https://www.kerossrnd.com/",
     location: "Kolkata, India",
     role: "Software Engineer L1",
     period: "February 2026 – October 2026",
@@ -38,7 +38,7 @@ export const experienceData = [
   {
     id: "keross-trainee",
     company: "Keross Research and Development Center",
-    companyUrl: "https://www.keross.com/app-store",
+    companyUrl: "https://www.kerossrnd.com/",
     location: "Kolkata, India",
     role: "Software Engineer Trainee",
     period: "August 2025 – January 2026",
